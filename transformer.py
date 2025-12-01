@@ -146,12 +146,14 @@ class MultiHeadAttention(nn.Module):
         # Answer: V = self.W_v(value)
         
         # 2. Reshape to (batch, num_heads, seq_len, d_k)
-        # BLANK 8: Reshape Q to split into multiple heads
+        # BLANK 8: Reshape Q, K, V to split into multiple heads
         # Hint: Use view to reshape, then transpose to get (batch, heads, seq_len, d_k)
-        Q = Q.view(batch_size, -1, self.num_heads, self.d_k).transpose(1, 2)
-        K = K.view(batch_size, -1, self.num_heads, self.d_k).transpose(1, 2)
-        V = V.view(batch_size, -1, self.num_heads, self.d_k).transpose(1, 2)
-        # Answer: Already provided above - this is the correct implementation
+        Q = Q.view(batch_size, -1, self.num_heads, self.d_k).____
+        K = K.view(batch_size, -1, self.num_heads, self.d_k).____
+        V = V.view(batch_size, -1, self.num_heads, self.d_k).____
+        # Answer: Q = Q.view(batch_size, -1, self.num_heads, self.d_k).transpose(1, 2)
+        # Answer: K = K.view(batch_size, -1, self.num_heads, self.d_k).transpose(1, 2)
+        # Answer: V = V.view(batch_size, -1, self.num_heads, self.d_k).transpose(1, 2)
         
         # 3. Apply scaled dot-product attention
         # BLANK 9: Call the scaled_dot_product_attention function
@@ -160,9 +162,9 @@ class MultiHeadAttention(nn.Module):
         
         # 4. Reshape back: (batch, num_heads, seq_len, d_k) -> (batch, seq_len, d_model)
         # BLANK 10: Concatenate the heads back together
-        # Hint: Transpose, make contiguous, then view to combine heads
-        attn_output = attn_output.transpose(1, 2).contiguous().view(batch_size, -1, self.d_model)
-        # Answer: Already provided above
+        # Hint: Transpose dimensions 1 and 2, make contiguous, then view to combine heads
+        attn_output = ____
+        # Answer: attn_output = attn_output.transpose(1, 2).contiguous().view(batch_size, -1, self.d_model)
         
         # 5. Final linear projection
         # BLANK 11: Apply the output projection
@@ -344,10 +346,11 @@ class EncoderLayer(nn.Module):
             Output tensor of shape (batch, seq_len, d_model)
         """
         # BLANK 23: Apply self-attention with residual connection and layer norm
-        # Hint: norm(x + dropout(attention(x, x, x)))
-        attn_output = self.self_attention(x, x, x, mask)
-        x = self.norm1(x + self.dropout(attn_output))
-        # Answer: Already provided - this is the standard pre-LN pattern
+        # Hint: First compute attention output, then apply: norm(x + dropout(attn_output))
+        attn_output = ____
+        x = ____
+        # Answer: attn_output = self.self_attention(x, x, x, mask)
+        # Answer: x = self.norm1(x + self.dropout(attn_output))
         
         # BLANK 24: Apply feed-forward with residual connection and layer norm
         # Hint: Similar pattern as above
